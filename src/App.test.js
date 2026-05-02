@@ -1,11 +1,8 @@
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import App from './App';
 
-// Mock Vercel Analytics before importing App
-jest.mock('@vercel/analytics/react');
-
-test('renders app without crashing', () => {
+test('renders learn react link', () => {
   render(<App />);
-  // App should render without errors
-  expect(true).toBe(true);
+  const linkElement = screen.getByText(/learn react/i);
+  expect(linkElement).toBeInTheDocument();
 });
