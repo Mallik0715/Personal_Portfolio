@@ -2,19 +2,17 @@ import React, { useState } from "react";
 import Navbar from "react-bootstrap/Navbar";
 import Nav from "react-bootstrap/Nav";
 import Container from "react-bootstrap/Container";
-// import logo from "../Assets/logo.png";
 import Button from "react-bootstrap/Button";
 import { Link } from "react-router-dom";
 import { CgGitFork } from "react-icons/cg";
-// import { ImBlog } from "react-icons/im";
 import {
   AiFillStar,
   AiOutlineHome,
   AiOutlineFundProjectionScreen,
   AiOutlineUser,
 } from "react-icons/ai";
-
 import { CgFileDocument } from "react-icons/cg";
+import { SiFiverr } from "react-icons/si";
 
 function NavBar() {
   const [expand, updateExpanded] = useState(false);
@@ -38,8 +36,10 @@ function NavBar() {
       className={navColour ? "sticky" : "navbar"}
     >
       <Container>
-        <Navbar.Brand href="/" className="d-flex">
-          {/* <img src={logo} className="img-fluid logo" alt="brand" /> */}
+        <Navbar.Brand href="/" className="d-flex align-items-center">
+          <span className="brand-logo-text">
+            MM<span className="purple">.</span>dev
+          </span>
         </Navbar.Brand>
         <Navbar.Toggle
           aria-controls="responsive-navbar-nav"
@@ -78,7 +78,7 @@ function NavBar() {
                 <AiOutlineFundProjectionScreen
                   style={{ marginBottom: "2px" }}
                 />{" "}
-                Projects
+                Case Studies
               </Nav.Link>
             </Nav.Item>
 
@@ -92,15 +92,17 @@ function NavBar() {
               </Nav.Link>
             </Nav.Item>
 
-            {/* <Nav.Item>
-              <Nav.Link
-                href="https://soumyajitblogs.vercel.app/"
+            {/* Direct Hire Me CTA button in Navbar */}
+            <Nav.Item className="ms-lg-3 my-auto">
+              <Button
+                href="https://www.linkedin.com/in/mallikarjun-milkuri-a19537310/"
                 target="_blank"
-                rel="noreferrer"
+                className="nav-hire-btn"
+                onClick={() => updateExpanded(false)}
               >
-                <ImBlog style={{ marginBottom: "2px" }} /> Blogs
-              </Nav.Link>
-            </Nav.Item> */}
+                <SiFiverr style={{ fontSize: "1.2em", marginRight: "4px" }} /> Hire Me
+              </Button>
+            </Nav.Item>
 
             <Nav.Item className="fork-btn">
               <Button
@@ -120,3 +122,4 @@ function NavBar() {
 }
 
 export default NavBar;
+

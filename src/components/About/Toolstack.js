@@ -3,33 +3,36 @@ import { Col, Row } from "react-bootstrap";
 import {
   SiVisualstudiocode,
   SiPostman,
-  SiSlack,
   SiVercel,
-  SiNetlify,
-  SiWindows,
+  SiLinux,
+  SiGithub,
 } from "react-icons/si";
 
+import { DiGit } from "react-icons/di";
+
 function Toolstack() {
+  const tools = [
+    { icon: <SiPostman />, name: "Postman API" },
+    { icon: <SiVisualstudiocode />, name: "VS Code" },
+    { icon: <DiGit />, name: "Git Version Control" },
+    { icon: <SiGithub />, name: "GitHub Actions" },
+    { icon: <SiLinux />, name: "Linux / CLI" },
+    { icon: <SiVercel />, name: "Vercel / Cloud" },
+  ];
+
   return (
     <Row style={{ justifyContent: "center", paddingBottom: "50px" }}>
-        <Col xs={4} md={2} className="tech-icons">
-        <SiWindows />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiVisualstudiocode />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiPostman />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiNetlify />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiVercel />
-      </Col>
-    
+      {tools.map((tool, idx) => (
+        <Col xs={6} sm={4} md={3} lg={2} key={idx} className="tech-icons-col text-center">
+          <div className="tech-icons">
+            {tool.icon}
+            <div className="tech-name">{tool.name}</div>
+          </div>
+        </Col>
+      ))}
     </Row>
   );
 }
 
 export default Toolstack;
+

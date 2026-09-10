@@ -2,7 +2,6 @@ import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import {
   AiFillGithub,
-  AiOutlineTwitter,
   AiFillInstagram,
 } from "react-icons/ai";
 import { FaLinkedinIn } from "react-icons/fa";
@@ -12,12 +11,12 @@ function Footer() {
   let year = date.getFullYear();
   return (
     <Container fluid className="footer">
-      <Row>
+      <Row className="align-items-center">
         <Col md="4" className="footer-copywright">
-          <h3>Designed and Developed by MallikarjunMilkuri</h3>
+          <h3>Mallikarjun Milkuri &bull; Backend Developer</h3>
         </Col>
         <Col md="4" className="footer-copywright">
-          <h3>Copyright © {year} SB</h3>
+          <h3>Built for High Performance &bull; © {year}</h3>
         </Col>
         <Col md="4" className="footer-body">
           <ul className="footer-icons">
@@ -27,28 +26,20 @@ function Footer() {
                 style={{ color: "white" }}
                 target="_blank" 
                 rel="noopener noreferrer"
+                title="GitHub"
               >
-                <AiFillGithub/>
+                <AiFillGithub />
               </a>
             </li>
             <li className="social-icons">
               <a
-                href="https://x.com/mallik015?t=iKUteRYn--xnFZHClxKpQQ&s=09"
+                href="https://www.linkedin.com/in/mallikarjun-milkuri-a19537310/"
                 style={{ color: "white" }}
                 target="_blank" 
                 rel="noopener noreferrer"
+                title="LinkedIn"
               >
-                <AiOutlineTwitter />
-              </a>
-            </li>
-            <li className="social-icons">
-              <a
-                href="https://www.linkedin.com/in/mallikarjun-milkuri-287a13291/"
-                style={{ color: "white" }}
-                target="_blank" 
-                rel="noopener noreferrer"
-              >
-                <FaLinkedinIn/>
+                <FaLinkedinIn />
               </a>
             </li>
             <li className="social-icons">
@@ -57,6 +48,7 @@ function Footer() {
                 style={{ color: "white" }}  
                 target="_blank" 
                 rel="noopener noreferrer"
+                title="Instagram"
               >
                 <AiFillInstagram />
               </a>
@@ -69,3 +61,5 @@ function Footer() {
 }
 
 export default Footer;
+
+

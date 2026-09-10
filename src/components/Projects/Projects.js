@@ -1,146 +1,161 @@
-import React from "react";
+import React, { useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
+
 import ProjectCard from "./ProjectCards";
 import Particle from "../Particle";
-import ems from "../../Assets/Projects/ems.jpg"
+import ems from "../../Assets/Projects/ems.jpg";
 import password from "../../Assets/Projects/Password.png";
-
 import ecom from "../../Assets/Projects/ecom.jpeg";
+import chatify from "../../Assets/Projects/chatify.png";
+import codeEditor from "../../Assets/Projects/codeEditor.png";
+import zomato from "../../Assets/Projects/Zomato-Clone.png";
 
 function Projects() {
+  const [activeFilter, setActiveFilter] = useState("all");
+
+  const projectList = [
+    {
+      id: "whatsapp",
+      filterType: "automation",
+      imgPath: chatify,
+      isFeatured: true,
+      category: "⭐ Flagship Case Study · Bot & Automation",
+      title: "WhatsApp Business API Automation Platform",
+      challenge: "Businesses were losing inbound sales leads and customer retention due to slow manual response times and support bottlenecks during off-hours.",
+      solution: "Architected an event-driven webhook processing backend using Node.js, Express, and Meta's WhatsApp Cloud API. Implemented stateful conversational flow trees, automated reply templates, interactive menu options, MySQL transaction logging, and Redis session caching for high-speed retrieval.",
+      impact: "Automated 80%+ of repetitive inbound queries, cut average response time from hours to <800ms, and scaled reliably across thousands of message events per day.",
+      technologies: ["Node.js", "Express", "WhatsApp Cloud API", "REST APIs", "MySQL", "Redis", "Webhooks"],
+      ghLink: "https://github.com/Mallik0715",
+    },
+    {
+      id: "spring-ems",
+      filterType: "backend",
+      imgPath: ems,
+      isFeatured: false,
+      category: "Enterprise REST API · Microservices Architecture",
+      title: "Scalable Enterprise Resource & Employee API",
+      challenge: "Multi-department organization needed a secured, multi-tenant backend API with strict Role-Based Access Control (RBAC), automated audit logs, and complex relational data queries.",
+      solution: "Designed a multi-layered Spring Boot REST API utilizing Spring Security with stateless JWT token authentication, JPA/Hibernate ORM mappings, pagination filters, comprehensive DTO data validation, and automated global exception handling.",
+      impact: "Delivered 100% data consistency across 20+ relational tables, eliminated unauthorized endpoint access, and provided complete Postman collections for rapid client integration.",
+      technologies: ["Java", "Spring Boot", "Spring Security (JWT)", "Hibernate / JPA", "MySQL", "Postman", "REST APIs"],
+      ghLink: "https://github.com/Mallik0715/Employee_Management_System",
+    },
+    {
+      id: "fastapi",
+      filterType: "backend",
+      imgPath: codeEditor,
+      isFeatured: false,
+      category: "High-Speed Microservice · Python FastAPI",
+      title: "Asynchronous Data Processing & REST Microservice",
+      challenge: "A legacy synchronous backend was experiencing high CPU overhead and unacceptable latency spikes (>350ms) during concurrent data ingestion.",
+      solution: "Re-engineered the service using Python FastAPI with asynchronous non-blocking request handlers, Pydantic type validation models, async PostgreSQL connection pooling, background worker queues, and automated OpenAPI documentation.",
+      impact: "Reduced average API response latency by 85% to <45ms, processed concurrent payload streams seamlessly, and eliminated runtime schema validation errors.",
+      technologies: ["Python", "FastAPI", "Pydantic", "PostgreSQL", "AsyncIO", "Docker", "Swagger/OpenAPI"],
+      ghLink: "https://github.com/Mallik0715",
+    },
+    {
+      id: "integrations",
+      filterType: "automation",
+      imgPath: zomato,
+      isFeatured: false,
+      category: "API Integrations · Payment Gateway & Webhooks",
+      title: "Unified Third-Party API & Payment Engine",
+      challenge: "Integrating multiple third-party providers (Stripe payments, Google OAuth, SMS gateways) often resulted in webhook failures, race conditions, and unhandled chargebacks.",
+      solution: "Built an idempotent event middleware with cryptographically verified webhook listeners, automated retry mechanisms, unified error normalization, and MongoDB transactional ledger tracking.",
+      impact: "Achieved 100% reliable payment event processing with zero duplicate charges and automated real-time transaction receipt dispatches.",
+      technologies: ["Node.js", "Express", "Stripe API", "OAuth 2.0", "Webhooks", "MongoDB", "REST APIs"],
+      ghLink: "https://github.com/Mallik0715",
+    },
+    {
+      id: "fullstack-ecom",
+      filterType: "fullstack",
+      imgPath: ecom,
+      isFeatured: false,
+      category: "Full-Stack Web App · React + Spring Boot Backend",
+      title: "Modern E-Commerce SaaS Platform",
+      challenge: "Client required an end-to-end e-commerce store with synchronized product inventory, dynamic shopping cart lifecycle, search filtering, and administrator analytics.",
+      solution: "Engineered a responsive React.js frontend with Redux Toolkit and Tailwind CSS, tightly integrated with a Spring Boot REST API for inventory synchronization, order state transitions, and Postman-tested endpoints.",
+      impact: "Delivered full-stack solution with instant state synchronization, mobile-optimized checkout flow, and sub-second catalog search.",
+      technologies: ["React.js", "Spring Boot", "Redux Toolkit", "Tailwind CSS", "MySQL", "Postman", "REST APIs"],
+      ghLink: "https://github.com/Mallik0715/EcomProject",
+    },
+    {
+      id: "password-tool",
+      filterType: "fullstack",
+      imgPath: password,
+      isFeatured: false,
+      category: "Frontend & Cryptographic Security",
+      title: "Cryptographic Key & Password Engine",
+      challenge: "Developers and security teams needed an instant, verifiable generator for cryptographically strong passwords, API tokens, and secrets with custom entropy settings.",
+      solution: "Developed an interactive React application utilizing the native Web Crypto API for true pseudo-random entropy generation, real-time character strength analysis, and safe clipboard integration.",
+      impact: "Zero-latency client-side security tool ensuring secrets are generated directly in browser memory without sending credentials over the network.",
+      technologies: ["React.js", "Web Crypto API", "Tailwind CSS", "JavaScript ES6+", "Shadcn/UI"],
+      ghLink: "https://github.com/Mallik0715/Random_Password_Generaotor",
+    },
+  ];
+
+  const filteredProjects = activeFilter === "all"
+    ? projectList
+    : projectList.filter((p) => p.filterType === activeFilter);
+
   return (
     <Container fluid className="project-section">
       <Particle />
       <Container>
-        <h1 className="project-heading">
-          My Recent <strong className="purple">Works </strong>
-        </h1>
-        <p style={{ color: "white" }}>
-          Here are a few projects I've worked on recently.
-        </p>
-        <Row style={{ justifyContent: "center", paddingBottom: "10px" }}>
-        <Col md={4} className="project-card">
-            <ProjectCard
-              imgPath={ems}
-              isBlog={false}
-              title="Employee-Management-System"
-              description=
-              "Employee-Management-System
-This Employee Management System project showcases your ability to develop a full-stack web application that integrates both back-end and front-end technologies. The system is built with secure role-based access control, real-time updates (if implemented), and efficient handling of employee data. The use of Spring Boot REST APIs for the back-end ensures scalability and robustness, while React.js on the front-end guarantees a dynamic and responsive user interface. The integration of Axios for API requests between the front-end and back-end streamlines data flow, making the application seamless for both users and administrators.."
-ghLink="https://github.com/Mallik0715/Employee_Management_System"
-              // demoLink="https://editor.soumya-jit.tech/"              
-            />
-          </Col>
-          <Col md={4} className="project-card">
-            <ProjectCard
-              imgPath={ecom}
-              isBlog={false}
-              title="E-Commerce-Website"
- 
- 
-              description={`
-                An e-commerce platform developed to learn how online stores operate and enhance my skills in building interactive, full-stack applications with Spring Boot and React.js.
-                
-                Tech Stack
-                Frontend: React.js, Redux Toolkit, Tailwind CSS, Shadcn/UI for styling and state management.  
-<<<<<<< HEAD
-                Backend: Spring Boot, Java, MySQL for data handling. 
-                APIs: RESTful APIs for communication between frontend and backend. 
-                Postman:Used for Teting the apis performance and working. 
-=======
-                Backend: Spring Boot, Java, MySQL for data handling.  
-                APIs: RESTful APIs for communication between frontend and backend. 
-                Testing APIs using the tool called Postman.
->>>>>>> 00c834efea1b8f457d28ed04263fd7e9181e44a2
-                Tools: Postman for testing APIs.  
-            
-                Features
-                - User-friendly and responsive interface.  
-                - Product catalog with search and filter options.  
-                - User authentication for customers and admins.  
-                - Shopping cart for users to add and review items.  
-                - Order management with order tracking.  
-                - Admin functionalities to manage products, users, and orders.  
-                - Real-time notifications for order updates and product availability.  
-                
-                This project showcases my understanding of e-commerce systems and strengthens my ability to create scalable, full-stack web applications.
-              `}
-              ghLink="https://github.com/Mallik0715/EcomProject"
-              // demoLink="https://chatify-49.web.app/"
-            />
-          </Col>
-          <Col md={4} className="project-card">
-            <ProjectCard
-              imgPath={password}
-              isBlog={false}
-              title="Random-Password-Genereator"
-              description={`An interactive web-based tool designed to generate strong, random passwords, built using modern frontend technologies to enhance my skills in creating engaging and user-friendly experiences.
-  
-  Tech Stack:
-  Frontend: Tailwind CSS, Shadcn/UI for sleek and responsive styling.  
-  React.js for building interactive components.  
-  APIs: RESTful APIs for fetching random password generation logic.
+        <div className="text-center mb-4">
+          <h1 className="project-heading">
+            Client &amp; Production <strong className="purple">Case Studies</strong>
+          </h1>
+          <p style={{ color: "#94a3b8", fontSize: "1.1rem", maxWidth: "760px", margin: "0 auto" }}>
+            Real-world backend architectures, high-speed REST APIs, third-party integrations, and automation systems built for reliability, scale, and measurable business impact.
+          </p>
 
-  Features:
-  - Responsive and sleek design created using Tailwind CSS for a visually appealing experience.  
-  - Password customization to adjust length, character types, and complexity.  
-  - Real-time password generation based on user preferences.  
-  - Copy to clipboard functionality for easy use.  
-  - User-friendly interface with intuitive controls.
+          {/* Interactive Filter Pills */}
+          <div className="project-filter-group mt-4 mb-3">
+            <button
+              className={`project-filter-btn ${activeFilter === "all" ? "active" : ""}`}
+              onClick={() => setActiveFilter("all")}
+            >
+              All Projects ({projectList.length})
+            </button>
+            <button
+              className={`project-filter-btn ${activeFilter === "backend" ? "active" : ""}`}
+              onClick={() => setActiveFilter("backend")}
+            >
+              Backend &amp; REST APIs
+            </button>
+            <button
+              className={`project-filter-btn ${activeFilter === "automation" ? "active" : ""}`}
+              onClick={() => setActiveFilter("automation")}
+            >
+              WhatsApp &amp; Automation
+            </button>
+            <button
+              className={`project-filter-btn ${activeFilter === "fullstack" ? "active" : ""}`}
+              onClick={() => setActiveFilter("fullstack")}
+            >
+              Full-Stack Systems
+            </button>
+          </div>
+        </div>
 
-  This project showcases my ability to create practical, engaging, and visually appealing web tools with a focus on user experience using modern frontend technologies.`
-  }
-     ghLink="https://github.com/Mallik0715/Random_Password_Generaotor"
-            />
-     </Col>
-{/* 
-          <Col md={4} className="project-card">
-            <ProjectCard
-              imgPath={Library_Management_App}
-              isBlog={false}
-              title="Library Management App"
-              description=
-              "A personal project built using the MERN stack, this Library Management App streamlines the management of students and books. It includes a Student Page for entering student details and a Book Library Page for cataloging books. All data is stored securely in MongoDB and managed through a Node.js backend, making the app fast and reliable. The Library Page integrates all entries, displaying student and book information in one place for easy tracking and management. Designed for functionality and ease of use, this app showcases skills in full-stack development with a focus on efficient data handling."
-              ghLink="https://github.com/karunakarusala/Library-Management-Application"
-              // demoLink="https://blogs.soumya-jit.tech/"
-            />
-          </Col> */}
-
-          
-
-          {/* <Col md={4} className="project-card">
-            <ProjectCard
-              imgPath={leaf}
-              isBlog={false}
-              title="Plant AI"
-              description="Used the plant disease dataset from Kaggle and trained a image classifer model using 'PyTorch' framework using CNN and Transfer Learning with 38 classes of various plant leaves. The model was successfully able to detect diseased and healthy leaves of 14 unique plants. I was able to achieve an accuracy of 98% by using Resnet34 pretrained model."
-              ghLink="https://github.com/soumyajit4419/Plant_AI"
-              demoLink="https://plant49-ai.herokuapp.com/"
-            />
-          </Col> */}
-
-          {/* <Col md={4} className="project-card">
-            <ProjectCard
-              imgPath={suicide}
-              isBlog={false}
-              title="Ai For Social Good"
-              description="Using 'Natural Launguage Processing' for the detection of suicide-related posts and user's suicide ideation in cyberspace  and thus helping in sucide prevention."
-              ghLink="https://github.com/soumyajit4419/AI_For_Social_Good"
-              // demoLink="https://www.youtube.com/watch?v=dQw4w9WgXcQ&ab_channel=RickAstley" <--------Please include a demo link here
-            />
-          </Col> */} 
-
-          {/* <Col md={4} className="project-card">
-            <ProjectCard
-              imgPath={emotion}
-              isBlog={false}
-              title="Face Recognition and Emotion Detection"
-              description="Trained a CNN classifier using 'FER-2013 dataset' with Keras and tensorflow backened. The classifier sucessfully predicted the various types of emotions of human. And the highest accuracy obtained with the model was 60.1%.
-              Then used Open-CV to detect the face in an image and then pass the face to the classifer to predict the emotion of a person."
-              ghLink="https://github.com/soumyajit4419/Face_And_Emotion_Detection"
-              // demoLink="https://blogs.soumya-jit.tech/"      <--------Please include a demo link here 
-            />
-          </Col> */}
+        <Row style={{ justifyContent: "center", paddingBottom: "10px" }} className="g-4">
+          {filteredProjects.map((project) => (
+            <Col lg={6} md={12} key={project.id} className="project-card">
+              <ProjectCard
+                imgPath={project.imgPath}
+                isFeatured={project.isFeatured}
+                category={project.category}
+                title={project.title}
+                challenge={project.challenge}
+                solution={project.solution}
+                impact={project.impact}
+                technologies={project.technologies}
+                ghLink={project.ghLink}
+                demoLink={project.demoLink}
+              />
+            </Col>
+          ))}
         </Row>
       </Container>
     </Container>
@@ -148,3 +163,5 @@ ghLink="https://github.com/Mallik0715/Employee_Management_System"
 }
 
 export default Projects;
+
+

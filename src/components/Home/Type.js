@@ -6,17 +6,20 @@ function Type() {
     <Typewriter
       options={{
         strings: [
-          "Software Developer",          
-          "JAVA  Developer",
-          "Front End Developer",
-        "Backend Developer"
+          "Backend Developer (Node.js · Spring Boot · FastAPI)",
+          "RESTful API & Microservices Specialist",
+          "WhatsApp Business API & Automation Engineer",
+          "Database Architect (MySQL · PostgreSQL · MongoDB)",
+          "Third-Party API & Payment Integrations",
         ],
         autoStart: true,
         loop: true,
-        deleteSpeed: 50,
+        deleteSpeed: 40,
+        delay: 50,
       }}
     />
   );
 }
 
 export default Type;
+

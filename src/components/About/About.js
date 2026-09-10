@@ -34,16 +34,17 @@ function About() {
             <img src={laptopImg} alt="about" className="img-fluid" />
           </Col>
         </Row>
-        <h1 className="project-heading">
-          Professional <strong className="purple">Skillset </strong>
+        <h1 className="project-heading text-center mt-5 mb-4">
+          Core <strong className="purple">Technical Stack</strong>
         </h1>
 
         <Techstack />
 
-        <h1 className="project-heading">
-          <strong className="purple">Tools</strong> I use
+        <h1 className="project-heading text-center mt-5 mb-4">
+          DevOps &amp; <strong className="purple">Toolchain</strong>
         </h1>
         <Toolstack />
+
 
         {/* <Github /> */}
       </Container>

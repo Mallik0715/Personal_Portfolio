@@ -1,64 +1,60 @@
 import React from "react";
 import { Col, Row } from "react-bootstrap";
-import { CgCPlusPlus } from "react-icons/cg";
-
 import {
   DiJavascript1,
   DiReact,
-  DiMongodb,
   DiJava,
-  DiGithub
+  DiPython,
+  DiNodejs,
 } from "react-icons/di";
+
 import {
-  
   SiTailwindcss,
   SiPostgresql,
   SiSpringboot,
-  SiBootstrap,
-  SiRedux
+  SiFastapi,
+  SiExpress,
+  SiMysql,
+  SiMongodb,
+  SiRedis,
+  SiRedux,
+  SiDocker,
+  SiPostman,
 } from "react-icons/si";
-//import { TbBrandGolang } from "react-icons/tb";
 
 function Techstack() {
+  const techs = [
+    { icon: <DiNodejs />, name: "Node.js" },
+    { icon: <SiSpringboot />, name: "Spring Boot" },
+    { icon: <SiFastapi />, name: "FastAPI" },
+    { icon: <DiPython />, name: "Python" },
+    { icon: <DiJava />, name: "Java" },
+    { icon: <SiExpress />, name: "Express.js" },
+    { icon: <SiMysql />, name: "MySQL" },
+    { icon: <SiPostgresql />, name: "PostgreSQL" },
+    { icon: <SiMongodb />, name: "MongoDB" },
+    { icon: <SiRedis />, name: "Redis Cache" },
+    { icon: <DiReact />, name: "React.js" },
+    { icon: <DiJavascript1 />, name: "JavaScript ES6+" },
+    { icon: <SiRedux />, name: "Redux Toolkit" },
+    { icon: <SiTailwindcss />, name: "Tailwind CSS" },
+    { icon: <SiDocker />, name: "Docker" },
+    { icon: <SiPostman />, name: "Postman API Testing" },
+  ];
+
   return (
     <Row style={{ justifyContent: "center", paddingBottom: "50px" }}>
-      <Col xs={4} md={2} className="tech-icons">
-        <DiJava />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiTailwindcss />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiBootstrap />
-      </Col>
-      
-      <Col xs={4} md={2} className="tech-icons">
-        <DiJavascript1 />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <DiReact />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiSpringboot />
-      </Col>   
-      <Col xs={4} md={2} className="tech-icons">
-        <DiMongodb />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiPostgresql />
-      </Col>
-
-      <Col xs={4} md={2} className="tech-icons">
-        <SiRedux/>
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <CgCPlusPlus />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <DiGithub />
-      </Col>
+      {techs.map((tech, idx) => (
+        <Col xs={6} sm={4} md={3} lg={2} key={idx} className="tech-icons-col text-center">
+          <div className="tech-icons">
+            {tech.icon}
+            <div className="tech-name">{tech.name}</div>
+          </div>
+        </Col>
+      ))}
     </Row>
   );
 }
 
 export default Techstack;
+
